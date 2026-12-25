@@ -125,6 +125,13 @@
    visually collided with the shrunk network, caught via a real screenshot. */
 #ch3.chapter-section { padding-top: 280px; }
 @media (max-width: 1023px) { #ch3.chapter-section { padding-top: var(--sp-8); } } /* smaller tablet/mobile insets (160px/96px) don't need the same clearance */
+/* Tablet/mobile: drop the 200vh desktop runway (and the 100vh floor) and top-align the content, so the
+   section is only as tall as what it shows. With the stage collapsed to its small locator thumbnail
+   for all of chapter 3, the extra height plus `justify-content:center` left about a full viewport of
+   nothing after the controls card scrolled away (measured at 390x844: 95-98% of the screen empty
+   while FIG. 03 was still the active chapter). The scrub's own end ('40% top') is relative to the
+   section, so it still completes, just over less scroll. */
+@media (max-width: 1023px) { #ch3.chapter-section { min-height: 0; justify-content: flex-start; } }
 
 /* Chapter 4's own content (title/prose/ledger/controls) was sitting in normal document flow at the
    section's own left edge -- the SAME side the stage's own CSS slot rule (above, `width:65%;
@@ -221,6 +228,18 @@
   #ch6 .chapter-controls-column { padding-left: var(--sp-4); padding-right: var(--sp-4); }
 }
 .chapter-controls-column { max-width: 420px; }
+
+/* Chapter 2's left column (title, prose, balance rule, then the two control cards) must end before
+   the network slot on its right. `.chapter-prose` had no width limit at all, so at 1440x900 the prose
+   and the balance rule ran from 160px to 1280px, straight under the network (slot starts at 594px);
+   below ~1440px the fixed 420px cards also covered the network's left edge (measured: slot at 522px
+   at 1280, 402px at 1024). The slot is 55% of main's content box with an sp-8 right inset, so its left
+   edge sits at 45% of this section's content box minus ~70px; 45% - 84px keeps a ~14px gap and
+   resolves to exactly 420px at 1440, so the 1440 composition is otherwise unchanged. Below 1024px the
+   chapter stacks (network on top), so no limit is needed there. */
+@media (min-width: 1024px) {
+  #ch2 .chapter-prose, #ch2 .chapter-controls-column { max-width: min(420px, calc(45% - 84px)); }
+}
 
 /* Chapter 2's balance rule (ART_DIRECTION.md section 3): one rule, two states crossfaded by
    Chapter2Scene's scroll-scrub -- both rows occupy the SAME box (absolute inset:0 over a sized
