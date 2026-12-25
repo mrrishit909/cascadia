@@ -72,6 +72,10 @@ test.describe("beats 2-4 and skip (no-preference, real timeline)", () => {
     await expect(figIndex).toHaveCSS("opacity", "0");
     await expect(line33).toHaveAttribute("data-outaged", "true", { timeout: 11000 });
     await expect(figIndex).toHaveCSS("opacity", "1", { timeout: 2000 });
+    // REGRESSION: chapter 4's tween cleanup once killed the intro's per-bus reveal, so by beat 4 only
+    // bus 0 had ever appeared and buses 1-29 stayed at the blackout's opacity 0.
+    await expect(page.locator('[data-testid="bus"][data-bus="1"]')).toHaveCSS("opacity", "1");
+    await expect(page.locator('[data-testid="bus"][data-bus="29"]')).toHaveCSS("opacity", "1");
   });
 
   test("Skip intro jumps to the final frame instantly and the superseded timeline never re-applies its own beats afterward", async ({ page }) => {

@@ -61,7 +61,12 @@ export function Chapter4Scene({ stageRef, sectionRef, active, resultKey }: {
     const isolatedBuses = allBuses.filter(el => el.getAttribute('data-state') === 'shed_no_generation')
     const isolatedIds = new Set(isolatedBuses.map(el => el.getAttribute('data-bus') ?? ''))
 
-    gsap.killTweensOf([stage, ledger, ...allBuses])
+    // Buses: kill only x/y, the only bus properties this scene tweens. A bare killTweensOf(allBuses) ran
+    // on mount right after IntroSequence built its timeline (same commit, later in App.tsx) and killed the
+    // intro's own per-bus opacity/filter tweens inside it, so buses 1-29 stayed at the blackout's opacity 0
+    // for the whole intro.
+    gsap.killTweensOf([stage, ledger])
+    gsap.killTweensOf(allBuses, 'x,y')
 
     // Release any bus that was nudged in a PREVIOUS run but is no longer isolated now -- using the
     // NATURAL position captured the first time THIS scene ever touched it, never a fresh DOM read.
