@@ -14,7 +14,7 @@ export function LegendPlate({ active, network, baseline }: { active: boolean; ne
   const served = baseline.result.total_load_mw - baseline.result.total_unserved_mw
   return (
     <div className="legend-plate" data-active={active} inert={!active}>
-      <ChapterTitle sceneId="title-ch1" active={active}>FIG. 01 &mdash; Grid formation</ChapterTitle>
+      <ChapterTitle sceneId="title-ch1" active={active}>FIG. 01 / Grid formation</ChapterTitle>
       <p className="legend-plate-prose">The IEEE case30 network at baseline dispatch.</p>
       <div className="legend-plate-row"><span>Network</span><span>{network.buses.length} buses, {network.lines.length} lines</span></div>
       <div className="legend-plate-row"><span>Baseline dispatch</span><span>{served.toFixed(1)} of {baseline.result.total_load_mw.toFixed(1)} MW served</span></div>

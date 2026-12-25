@@ -176,7 +176,7 @@ export function Scene() {
 
       <section id="ch2" ref={ch2Ref} className="chapter-section">
         <div className="chapter-prose">
-          <ChapterTitle sceneId="title-ch2" active={active === 'ch2'}>FIG. 02 &mdash; Demand and generation</ChapterTitle>
+          <ChapterTitle sceneId="title-ch2" active={active === 'ch2'}>FIG. 02 / Demand and generation</ChapterTitle>
           <p>Raise load at a bus or reduce a generator&apos;s output limit to see dispatch respond.</p>
           <BalanceRule baseline={state.baseline} />
         </div>
@@ -189,7 +189,7 @@ export function Scene() {
 
       <section id="ch3" ref={ch3Ref} className="chapter-section">
         <div className="chapter-prose">
-          <ChapterTitle sceneId="title-ch3" active={active === 'ch3'}>FIG. 03 &mdash; Capacity bottlenecks</ChapterTitle>
+          <ChapterTitle sceneId="title-ch3" active={active === 'ch3'}>FIG. 03 / Capacity bottlenecks</ChapterTitle>
           <p>Alter a line&apos;s thermal capacity and watch its binding status update.</p>
         </div>
         <CorridorStrip active={active === 'ch3'} network={state.network} result={stageResult} railIds={baselineRails}
@@ -202,7 +202,7 @@ export function Scene() {
 
       <section id="ch4" ref={ch4Ref} className="chapter-section">
         <div className="chapter-prose">
-          <ChapterTitle sceneId="title-ch4" active={active === 'ch4'}>FIG. 04 &mdash; Outage cascades</ChapterTitle>
+          <ChapterTitle sceneId="title-ch4" active={active === 'ch4'}>FIG. 04 / Outage cascades</ChapterTitle>
           <p>Remove a substation or disable a line to see islands separate and load shed.</p>
         </div>
         <Chapter4Ledger />
@@ -215,7 +215,7 @@ export function Scene() {
 
       <section id="ch5" className="chapter-section">
         <div className="chapter-prose">
-          <ChapterTitle sceneId="title-ch5" active={active === 'ch5'}>FIG. 05 &mdash; Recovery plans</ChapterTitle>
+          <ChapterTitle sceneId="title-ch5" active={active === 'ch5'}>FIG. 05 / Recovery plans</ChapterTitle>
           <p>Compare restoration sequences by served energy.</p>
         </div>
         <div className="chapter-controls-column">
@@ -226,7 +226,7 @@ export function Scene() {
 
       <section id="ch6" className="chapter-section" aria-label="Scenario laboratory">
         <div className="chapter-controls-column">
-          <ChapterTitle sceneId="title-ch6" active={active === 'ch6'}>FIG. 06 &mdash; Scenario laboratory</ChapterTitle>
+          <ChapterTitle sceneId="title-ch6" active={active === 'ch6'}>FIG. 06 / Scenario laboratory</ChapterTitle>
           <RemoveNode placement="lab" />
           <AlterCapacity placement="lab" />
           <IncreaseLoad placement="lab" />
