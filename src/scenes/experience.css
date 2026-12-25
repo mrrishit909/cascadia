@@ -452,6 +452,12 @@
      every other chapter, directly under/overlapping the fixed 55vh network strip above it (caught via
      a real screenshot: the "Increase load" card sat on top of the network instead of below it). */
   #ch2.chapter-section, #ch4.chapter-section { padding-top: calc(55vh + var(--sp-6)); justify-content: flex-start; }
+  /* Keep the network strip above the prose as it scrolls up: the sections sit at z-index 2, so the
+     FIG. 04 readout used to slide over the network lines (live phone screenshot). The strip is
+     opaque, so the text now passes under it. */
+  .stage-sticky[data-active-chapter="ch2"], .stage-sticky[data-active-chapter="ch4"] { z-index: 3; }
+  .stage-sticky[data-active-chapter="ch2"] .stage-inner,
+  .stage-sticky[data-active-chapter="ch4"] .stage-inner { background: var(--ink); }
 }
 
 /* Chapter 3 locator inset, DESIGN_SYSTEM.json's per-breakpoint sizing: tablet 160px top-left, mobile
